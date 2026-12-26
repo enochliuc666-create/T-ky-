@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>東京六天五夜</title>
+<meta name="claude:search" content="2027 年 1 月東京六天五夜的手機版行程表。可切換每一天、點地點開 Google 地圖、勾選出發前待辦。版面像日本鐵道路線圖，包含輕井澤泡湯、秋葉原、購物與水族園。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;900&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;--bg:#f3f6f8;--card:#fff;--ink:#17222d;--sub:#55636f;--line:#d5dde3}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#101820;--card:#19242e;--ink:#eaf0f4;--sub:#a3b2be;--line:#2d3b47}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101820;--card:#19242e;--ink:#eaf0f4;--sub:#a3b2be;--line:#2d3b47}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC",system-ui,sans-serif}
+main{max-width:36rem;margin:auto;padding:1.5rem 1rem 3rem}
+h1{font-size:2.2rem;font-weight:900;line-height:1.2;margin:0}
+h2{font-size:1.3rem;margin:1.5rem 0 .25rem}
+p{margin:.25rem 0;color:var(--sub)}
+nav{display:grid;grid-template-columns:repeat(6,1fr);gap:.3rem;margin-top:1.25rem}
+nav button{font:500 .85rem/1.3 inherit;background:var(--card);color:var(--ink);border:0;border-bottom:6px solid var(--c);border-radius:6px;padding:.55rem 0;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--c);color:#fff}
+ol{list-style:none;margin:1rem 0;padding:0}
+li.s{position:relative;padding:0 0 1.4rem 2.2rem}
+li.s:before{content:"";position:absolute;left:.55rem;top:.4rem;bottom:-.4rem;width:6px;background:var(--c)}
+li.s:last-child:before{display:none}
+li.s:after{content:"";position:absolute;left:.15rem;top:.25rem;width:22px;height:22px;border-radius:50%;background:var(--card);border:5px solid var(--c)}
+time{font-weight:900;font-size:.95rem}
+li a{display:block;color:var(--ink);font-weight:500;font-size:1.1rem}
+.box{background:var(--card);border-radius:10px;padding:.25rem 1rem 1rem;margin-top:1rem}
+label{display:flex;gap:.6rem;padding:.45rem 0;border-top:1px solid var(--line)}
+input{width:1.2rem;height:1.2rem;flex:none;margin-top:.2rem}
+input:checked+span{text-decoration:line-through;color:var(--sub)}
+</style>
+</head>
+<body>
+<main>
+<h1>東京六天五夜</h1>
+<p>2027/1/7 到 1/12，住 APA 淺草橋站北</p>
+<p>去程 BR184 12:00 到成田，回程 BR195 20:20 起飛</p>
+<nav id="nav" aria-label="選擇日期"></nav>
+<section id="day" aria-live="polite"></section>
+<div class="box"><h2>出發前與購物提醒</h2><div id="todo"></div></div>
+<div class="box"><h2>票價與時間</h2>
+<p>蜻蜓之湯開到 22:00，最後入場 21:15。12 到 3 月大人 1,350 日圓，毛巾組 350 日圓。</p>
+<p>輕井澤新幹線來回約 11,000 到 12,000 日圓（估計）。</p>
+<p>葛西臨海水族園週三休園。</p></div>
+</main>
+<script>
+const days=[
+['1/7','四','抵達、淺草與上野','#d9532c',[['12:00','抵達成田 T1','搭京成線直通淺草線到淺草橋，抓 1.5 小時','成田空港第1ターミナル'],['14:30','APA 淺草橋站北','寄行李或入住','アパホテル浅草橋駅北'],['15:30','淺草寺・仲見世','歷史散步，傍晚看點燈','浅草寺'],['18:00','Yamashiroya 玩具店','上野站對面，整棟玩具和公仔','ヤマシロヤ 上野'],['19:30','阿美橫町・二木の菓子','買伴手禮、吃晚餐','二木の菓子 上野']]],
+['1/8','五','輕井澤泡湯','#1f8a5b',[['08:00','上野搭北陸新幹線','約 1 小時到輕井澤','上野駅'],['09:30','舊輕井澤・雲場池','冬天森林散步','雲場池'],['12:30','榆樹街小鎮','午餐、逛小店','ハルニレテラス'],['14:00','星野溫泉 蜻蜓之湯','露天風呂','星野温泉 トンボの湯'],['16:30','輕井澤王子 Outlet','車站旁買衣服，再回東京','軽井沢プリンスショッピングプラザ']]],
+['1/9','六','神宮、原宿、澀谷','#c28a00',[['09:30','明治神宮','市中心的大森林','明治神宮'],['11:00','原宿・表參道','Uniqlo、green label 買衣服','表参道'],['16:00','SHIBUYA SKY','夕陽接夜景，要先訂票','SHIBUYA SKY'],['18:30','澀谷 唐吉訶德','保養品先比價','ドン・キホーテ 渋谷']]],
+['1/10','日','主日與新宿','#8a4fb0',[['白天','主日聚會與用餐','和當地聖徒一起',''],['16:00','新宿藥妝店','保養品和香水，松本清與唐吉訶德比價','マツモトキヨシ 新宿'],['18:30','東京都廳展望室','免費看夜景','東京都庁展望室']]],
+['1/11','一','水族園與博物館','#1479b8',[['09:30','葛西臨海水族園','鮪魚大水槽和企鵝','葛西臨海水族園'],['13:30','東京國立博物館','日本歷史文物，出發前確認開館','東京国立博物館'],['17:30','晴空塔・隅田川','散步、吃晚餐','東京スカイツリー']]],
+['1/12','二','樂器街、秋葉原、返台','#c23a6b',[['09:30','神田明神','先退房寄放行李','神田明神'],['11:00','御茶之水樂器街','整條街的吉他店','御茶ノ水 楽器街'],['13:00','秋葉原','公仔、扭蛋、動漫周邊','秋葉原駅'],['15:45','拿行李去成田','17:30 前到機場，班機 20:20','成田空港第1ターミナル']]]];
+const nav=document.getElementById('nav'),box=document.getElementById('day');
+function show(i){const d=days[i];box.style.setProperty('--c',d[3]);
+box.innerHTML=`<h2>${d[0]}（${d[1]}）${d[2]}</h2><ol>`+d[4].map(s=>`<li class="s"><time>${s[0]}</time>${s[3]?`<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s[3])}">${s[1]}</a>`:`<a>${s[1]}</a>`}<p>${s[2]}</p></li>`).join('')+'</ol>';
+[...nav.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
+days.forEach((d,i)=>{const b=document.createElement('button');b.style.setProperty('--c',d[3]);b.innerHTML=d[0]+'<br>'+d[1];b.onclick=()=>show(i);nav.append(b)});
+show(0);
+let done={};try{done=JSON.parse(localStorage.getItem('todo'))||{}}catch(e){}
+['訂 SHIBUYA SKY 1/9 傍晚的票','帶保暖衣物和防滑鞋去輕井澤','購物帶護照，先付含稅價','回程託運行李前，先完成海關退稅確認'].forEach((t,i)=>{const l=document.createElement('label');l.innerHTML=`<input type="checkbox"><span>${t}</span>`;const c=l.firstChild;c.checked=!!done[t];c.onchange=()=>{done[t]=c.checked;try{localStorage.setItem('todo',JSON.stringify(done))}catch(e){}};document.getElementById('todo').append(l)});
+</script>
+</body>
+</html>
